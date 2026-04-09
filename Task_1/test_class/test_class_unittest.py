@@ -40,3 +40,7 @@ class TestTeacher(unittest.TestCase):
         expected = 'test_name поставил оценку 5 студенту Виктор'
         self.assertEqual(self.teacher_obj.add_mark('Виктор', '5'), expected)
 
+    # Тест: возвращает строку об удалении оценки студента
+    def test_07_remove_mark(self):
+        expected = 'test_name удалил оценку 5 студенту Виктор'
+        self.assertEqual(self.teacher_obj.remove_mark('Виктор', '5'), expected)
