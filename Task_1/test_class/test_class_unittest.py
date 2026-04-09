@@ -15,3 +15,11 @@ class TestTeacher(unittest.TestCase):
 
     def test_03_experience(self):
         self.assertEqual(self.teacher_obj.experience, 'test_experience')
+
+    def test_04_experience_setter(self):
+         self.teacher_obj.experience = '55'
+         self.assertEqual(self.teacher_obj.experience, '55')
+         self.teacher_obj.experience = '90'
+         self.assertEqual(self.teacher_obj.experience, '55')
+         with self.assertRaises(ValueError):
+             self.teacher_obj.experience = "Пять"
