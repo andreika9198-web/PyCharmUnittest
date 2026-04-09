@@ -74,3 +74,11 @@ class TestDisciplineTeacher(unittest.TestCase):
         self.discipline_teacher_obj.job_title = 'Программист'
         self.assertEqual(self.discipline_teacher_obj.job_title, 'Завуч')
 
+    # Тест: возвращает строку с данными учителя, предмет и должность
+    def test_12_get_teacher_data(self):
+        expected = """test_name, образование test_education, опыт работы test_experience года
+Предмет test_discipline должность test_job_title"""
+        self.assertEqual(self.discipline_teacher_obj.get_teacher_data(), expected)
+
+
+
