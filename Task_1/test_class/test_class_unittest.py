@@ -80,5 +80,10 @@ class TestDisciplineTeacher(unittest.TestCase):
 Предмет test_discipline должность test_job_title"""
         self.assertEqual(self.discipline_teacher_obj.get_teacher_data(), expected)
 
+    # Тест: возвращает строку о выставлении оценки студенту, предмет
+    def test_13_add_mark(self):
+        expected = """test_name поставил оценку 5 студенту Виктор
+Предмет: test_discipline"""
+        self.assertEqual(self.discipline_teacher_obj.add_mark('Виктор', '5'), expected)
 
 
