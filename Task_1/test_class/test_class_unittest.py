@@ -4,22 +4,32 @@ from Task_1.Class.my_class import Teacher,DisciplineTeacher
 
 class TestTeacher(unittest.TestCase):
     def setUp(self):
-        #self.teacher_cls = Teacher
         self.teacher_obj = Teacher('test_name', 'test_education','test_experience')
 
+    # Тест: свойство name должно возвращать имя учителя
     def test_01_name(self):
         self.assertEqual(self.teacher_obj.name, 'test_name')
 
+    # Тест: свойство experience должно возвращать опыт работы
     def test_02_education(self):
         self.assertEqual(self.teacher_obj.education, 'test_education')
 
+    # Тестируем установку опыта работы:
     def test_03_experience(self):
         self.assertEqual(self.teacher_obj.experience, 'test_experience')
 
     def test_04_experience_setter(self):
+        # 1. Корректное значение (строка с числом 0-70) - обновляется
          self.teacher_obj.experience = '55'
          self.assertEqual(self.teacher_obj.experience, '55')
+        # 2. Значение вне диапазона - не обновляется
          self.teacher_obj.experience = '90'
+        # 3. Некорректный тип данных - вызывает ValueError
          self.assertEqual(self.teacher_obj.experience, '55')
          with self.assertRaises(ValueError):
              self.teacher_obj.experience = "Пять"
+
+    # Тест: возвращает строку с данными учителя
+    def test_05_get_teacher_data(self):
+        expected = 'test_name, образование test_education, опыт работы test_experience года'
+        self.assertEqual(self.teacher_obj.get_teacher_data(),expected)
