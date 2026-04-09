@@ -12,3 +12,6 @@ class TestTeacher(unittest.TestCase):
 
     def test_02_education(self):
         self.assertEqual(self.teacher_obj.education, 'test_education')
+
+    def test_03_experience(self):
+        self.assertEqual(self.teacher_obj.experience, 'test_experience')
