@@ -10,5 +10,5 @@ class TestTeacher(unittest.TestCase):
     def test_01_name(self):
         self.assertEqual(self.teacher_obj.name, 'test_name')
 
-    # def test_02_education(self):
-    #     self.assertEqual(self.teacher_obj.education, 'test_education')
+    def test_02_education(self):
+        self.assertEqual(self.teacher_obj.education, 'test_education')
