@@ -1,7 +1,7 @@
 import unittest
 
 from Task_1.Class.my_class import Teacher,DisciplineTeacher
-
+#Тестируем класс Teacher
 class TestTeacher(unittest.TestCase):
     def setUp(self):
         self.teacher_obj = Teacher('test_name', 'test_education','test_experience')
@@ -49,4 +49,17 @@ class TestTeacher(unittest.TestCase):
     def test_08_give_a_consultation(self):
         expected = 'test_name провел консультацию в классе 8a'
         self.assertEqual(self.teacher_obj.give_a_consultation('8a'), expected)
+
+    # #Тестируем класс DisciplineTeacher
+class TestDisciplineTeacher(unittest.TestCase):
+    def setUp(self):
+        self.discipline_teacher_obj = DisciplineTeacher('test_name',
+                         'test_education',
+                         'test_experience',
+                         'test_discipline',
+                         'test_job_title')
+
+    # Тест: свойство discipline должно возвращать предмет
+    def test_09_discipline(self):
+        self.assertEqual(self.discipline_teacher_obj.discipline, 'test_discipline')
 
