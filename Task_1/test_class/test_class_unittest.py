@@ -63,3 +63,8 @@ class TestDisciplineTeacher(unittest.TestCase):
     def test_09_discipline(self):
         self.assertEqual(self.discipline_teacher_obj.discipline, 'test_discipline')
 
+    # Тест: свойство job_title должно возвращать должность
+    def test_10_job_title(self):
+        self.assertEqual(self.discipline_teacher_obj.job_title, 'test_job_title')
+
+
