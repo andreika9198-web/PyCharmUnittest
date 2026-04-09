@@ -86,4 +86,9 @@ class TestDisciplineTeacher(unittest.TestCase):
 Предмет: test_discipline"""
         self.assertEqual(self.discipline_teacher_obj.add_mark('Виктор', '5'), expected)
 
+    # Тест: возвращает строку об удалении оценки студента, предмет
+    def test_14_remove_mark(self):
+        expected = """test_name удалил оценку 5 студенту Виктор
+Предмет: test_discipline"""
+        self.assertEqual(self.discipline_teacher_obj.remove_mark('Виктор', '5'), expected)
 
