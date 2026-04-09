@@ -92,3 +92,8 @@ class TestDisciplineTeacher(unittest.TestCase):
 Предмет: test_discipline"""
         self.assertEqual(self.discipline_teacher_obj.remove_mark('Виктор', '5'), expected)
 
+    # Тест: возвращает строку о проведении консультации, предмет
+    def test_15_give_a_consultation(self):
+        expected = """test_name провел консультацию в классе 8a
+По предмету test_discipline как test_job_title"""
+        self.assertEqual(self.discipline_teacher_obj.give_a_consultation('8a'), expected)
