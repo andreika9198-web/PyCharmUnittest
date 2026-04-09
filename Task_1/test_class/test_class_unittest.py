@@ -14,10 +14,11 @@ class TestTeacher(unittest.TestCase):
     def test_02_education(self):
         self.assertEqual(self.teacher_obj.education, 'test_education')
 
-    # Тестируем установку опыта работы:
+     #Тест: свойство experience должно возвращать опыт работы
     def test_03_experience(self):
         self.assertEqual(self.teacher_obj.experience, 'test_experience')
 
+    # Тестируем установку опыта работы:
     def test_04_experience_setter(self):
         # 1. Корректное значение (строка с числом 0-70) - обновляется
          self.teacher_obj.experience = '55'
@@ -33,3 +34,9 @@ class TestTeacher(unittest.TestCase):
     def test_05_get_teacher_data(self):
         expected = 'test_name, образование test_education, опыт работы test_experience года'
         self.assertEqual(self.teacher_obj.get_teacher_data(),expected)
+
+    # Тест: возвращает строку о выставлении оценки студенту
+    def test_06_add_mark(self):
+        expected = 'test_name поставил оценку 5 студенту Виктор'
+        self.assertEqual(self.teacher_obj.add_mark('Виктор', '5'), expected)
+
