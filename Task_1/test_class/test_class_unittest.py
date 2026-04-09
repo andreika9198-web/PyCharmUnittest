@@ -67,4 +67,10 @@ class TestDisciplineTeacher(unittest.TestCase):
     def test_10_job_title(self):
         self.assertEqual(self.discipline_teacher_obj.job_title, 'test_job_title')
 
+    # Тест: сеттер job_title - проверка установки должности
+    def test_11_job_title_setter(self):
+        self.discipline_teacher_obj.job_title = 'Завуч'
+        self.assertEqual(self.discipline_teacher_obj.job_title, 'Завуч')
+        self.discipline_teacher_obj.job_title = 'Программист'
+        self.assertEqual(self.discipline_teacher_obj.job_title, 'Завуч')
 
